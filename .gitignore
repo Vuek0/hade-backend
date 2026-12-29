@@ -3,6 +3,7 @@ node_modules/
 dist/
 build/
 out-tsc/
+packages/contracts/src/generated/
 *.tsbuildinfo
 
 .nx/cache/

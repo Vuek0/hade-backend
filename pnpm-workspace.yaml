@@ -5,3 +5,4 @@ packages:
 allowBuilds:
   "@bufbuild/buf": false
   nx: false
+  protobufjs: false

@@ -1,0 +1,63 @@
+{
+  "name": "@hade/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./auth/v1": {
+      "@hade/source": "./src/generated/hade/auth/v1/auth_service.ts",
+      "types": "./dist/generated/hade/auth/v1/auth_service.d.ts",
+      "default": "./dist/generated/hade/auth/v1/auth_service.js"
+    }
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "protobufjs": "^7.5.5"
+  },
+  "peerDependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@nestjs/microservices": "^12.8.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/microservices": "^12.8.0",
+    "@types/node": "^24.19.5",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "nx": {
+    "targets": {
+      "codegen": {
+        "command": "buf generate",
+        "cache": true,
+        "inputs": [
+          "{workspaceRoot}/proto/**/*.proto",
+          "{workspaceRoot}/buf.yaml",
+          "{workspaceRoot}/buf.gen.yaml"
+        ],
+        "outputs": ["{projectRoot}/src/generated"]
+      },
+      "build": {
+        "dependsOn": ["codegen", "^build"],
+        "inputs": [
+          "default",
+          "^default",
+          "{workspaceRoot}/tsconfig.base.json",
+          { "dependentTasksOutputFiles": "**/*.ts" }
+        ]
+      },
+      "typecheck": {
+        "dependsOn": ["codegen", "build", "^typecheck"],
+        "inputs": [
+          "default",
+          "^default",
+          "{workspaceRoot}/tsconfig.base.json",
+          { "dependentTasksOutputFiles": "**/*.ts" }
+        ]
+      }
+    }
+  }
+}

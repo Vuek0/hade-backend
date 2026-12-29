@@ -1,0 +1,14 @@
+version: v2
+clean: true
+plugins:
+  - local: protoc-gen-ts_proto
+    out: packages/contracts/src/generated
+    strategy: all
+    include_imports: true
+    include_wkt: true
+    opt:
+      - nestJs=true
+      - outputServices=grpc-js
+      - useDate=true
+      - esModuleInterop=true
+      - importSuffix=.js
