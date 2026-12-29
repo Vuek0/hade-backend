@@ -1,0 +1,15 @@
+\getenv auth_password AUTH_DB_PASSWORD
+\getenv chat_password CHAT_DB_PASSWORD
+\getenv notifications_password NOTIFICATIONS_DB_PASSWORD
+
+CREATE ROLE auth LOGIN CREATEDB PASSWORD :'auth_password';
+CREATE DATABASE auth OWNER auth;
+REVOKE CONNECT ON DATABASE auth FROM PUBLIC;
+
+CREATE ROLE chat LOGIN CREATEDB PASSWORD :'chat_password';
+CREATE DATABASE chat OWNER chat;
+REVOKE CONNECT ON DATABASE chat FROM PUBLIC;
+
+CREATE ROLE notifications LOGIN CREATEDB PASSWORD :'notifications_password';
+CREATE DATABASE notifications OWNER notifications;
+REVOKE CONNECT ON DATABASE notifications FROM PUBLIC;
